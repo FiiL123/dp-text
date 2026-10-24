@@ -34,8 +34,8 @@ title: "Timeline"
 | 2026-10 | W2 | RTX 5090 platform bring-up | CUDA 12.8 worker images pinned to 5090 nodes, JupyterHub CUDA profile, Harbor cache wiring |
 | 2026-10 | W2 | Storage host hardening | `ansible-k3s-setup` — data-disk provisioning for 3.6 TB SSD pairs, SeaweedFS firewall, split DNS |
 | 2026-10 | W2 | Telegram alerting | Alertmanager delivers Prometheus alerts to Telegram |
-| 2026-10 | W3 | Ray provisioning console (spec 0001) | Compute tab: provisioning form, cluster status, jobs, token panel, manual stop; in-process JWT verification in the provisioner |
-| 2026-10 | W4 | Quota-synced console (spec 0002) | Quota-derived form clamps, live dry-run preview, queue backlog, live worker counts |
+| 2026-10 | W3 | Ray provisioning console | Compute tab: provisioning form, cluster status, jobs, token panel, manual stop; in-process JWT verification in the provisioner |
+| 2026-10 | W4 | Quota-synced console | Quota-derived form clamps, live dry-run preview, queue backlog, live worker counts |
 
 ## Planned Tasks
 
