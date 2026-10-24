@@ -1,3 +1,20 @@
 \section{Building the Research Interface}
+\label{sec:research-interface}
 
-How the API Gateway and JupyterHub provide the unified interface for the end-user.
+The end-user interface of the platform is a web application, the datasets dashboard, that consolidates the two planes a researcher touches daily: object storage for datasets and the compute console for GPU clusters. The dashboard is a server-rendered application without a client-side build step, and it is integrated into the same Keycloak identity layer as every other service, so a single institutional login grants access to all functionality.
+
+\subsection{Identity and Delegation}
+
+Every request the dashboard makes on a user's behalf carries that user's own short-lived access token. The dashboard itself holds no cluster credentials of any kind: it cannot create, modify, or inspect cluster objects directly, and a compromise of the application exposes no elevated rights to the platform. All mutating actions are performed by the ray-provisioner, a small service that is the only component, apart from the administrator, authorized to create per-user queues and clusters. The provisioner independently verifies each caller's token against the identity provider's signing keys, so it does not trust the dashboard either, and tokens forged or replayed from inside the cluster are rejected. For programmatic access, the console displays a personal access token together with ready-to-use connection snippets for the command line, so scripted training runs authenticate exactly like interactive sessions.
+
+\subsection{The Compute Console}
+
+The compute console is the part of the dashboard through which researchers manage their personal compute cluster. Its centerpiece is a provisioning form for the worker shape: CPU cores and memory per worker, the number of GPUs, a GPU model chosen from the live card inventory, a sharing mode given as a fraction of a card or an exact amount of GPU memory, and a worker image from an administrator-maintained catalog. The bounds of every input are derived from the user's quota rather than from fixed platform limits, and selecting a GPU model caps the memory input at that card's capacity. As the form is edited, it validates the request against the quota and shows how many workers of the chosen shape fit, together with the same error message a submission would produce, before anything is created. There is deliberately no worker-count field: the autoscaler decides how many workers to run within the quota-derived ceiling.
+
+Around the form, the console keeps cluster state continuously visible. A status card shows the cluster state, the number of workers actually running next to the number desired, and the assigned GPU model. A quota panel shows the personal resource ceiling, the current allocation, the fair-share weight, group membership, the reservation held by the cluster head node, the idle auto-stop policy, and pending jobs waiting in the queue. The same console lists running and finished jobs with their logs, accepts new job submissions, and offers a manual stop that tears an idle cluster down at once. None of this requires any knowledge of Kubernetes: a researcher's entire interaction with the compute plane happens through one authenticated web page.
+\todo{Add a screenshot of the compute console as a figure here: provisioning form, status card, and quota panel side by side.}
+
+
+JupyterHub remains available beside the console for interactive notebook work and consumes the same scheduling and storage layers through the same identity integration.
+
+

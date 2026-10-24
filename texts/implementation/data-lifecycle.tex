@@ -1,3 +1,14 @@
 \section{Data and Lifecycle Automation}
+\label{sec:data-lifecycle}
 
-The integration of Harbor for image stability and MLflow for scientific experiment tracking.
+\subsection{Datasets on Object Storage}
+
+Every user works against a personal dataset bucket on the SeaweedFS object store. The dashboard's file browser manages this bucket directly, so uploading, organizing, and downloading datasets requires no client tooling, while the bucket remains fully accessible through the standard S3 API for scripted pipelines. Bucket quota and usage are visible in the same interface, next to copy-paste code examples that connect the bucket to training code.
+
+\subsection{Reproducible Environments}
+
+Worker environments are fixed container images drawn from a private registry. Rather than exposing raw image references, the platform maintains a catalog of prepared worker images, each entry naming the framework and CUDA version it contains, with one entry marked as the default. The provisioning form lets the researcher pick from this catalog, and changing the selection moves an existing cluster onto the new image. Because the catalog, the images, and their build pipeline are all version-controlled, the exact software environment of any past run can be reproduced.
+
+\subsection{Experiment Records}
+
+MLflow provides experiment tracking behind the same single sign-on as the rest of the platform. Training code running inside the cluster logs parameters, metrics, and artifacts to the tracking server, and artifacts are stored in the object-storage layer rather than inside the cluster, so experiment records survive the teardown of compute resources. The result is a lifecycle in which datasets, environments, and experiment records are durable objects held by the storage layer, while the compute plane, clusters and workers alike, remains entirely disposable.

@@ -14,7 +14,7 @@ The deployment lifecycle is managed through a CI/CD pipeline: all cluster config
 
 \subsection{Research Interface and Environment Provisioning}
 
-JupyterHub and Harbor (private registry).
+The researcher-facing surface is a pair of services: the datasets dashboard, a web application that consolidates storage browsing and the compute console, and the ray-provisioner, the only service authorized to create per-user queues and clusters. The dashboard acts purely as an authenticated proxy, forwarding each user's own token to the provisioner and holding no cluster credentials itself, while the provisioner verifies every token independently. Section~\ref{sec:research-interface} details the resulting interaction model, and JupyterHub complements the pair as the interactive notebook environment.
 
 \subsection{Distributed Orchestration and Scheduling Engine}
 
@@ -24,8 +24,8 @@ Batch scheduling and gang-scheduling for AI workloads. As described in Section~\
 
 \subsubsection{Kube-Ray}
 
-Distributed compute scaling.
+KubeRay reconciles one cluster object per user, with worker groups that scale from zero to a quota-derived maximum. The operator thereby turns the scheduling decisions of Volcano into concrete worker pods, as described in Section~\ref{sec:orchestration}.
 
 \subsection{Experiment Lifecycle and Metadata Management}
 
-MLflow integration for tracking metrics/artifacts.
+MLflow records parameters, metrics, and artifacts for every experiment, and keeps artifacts on the shared object-storage layer so that results outlive the compute that produced them (Section~\ref{sec:data-lifecycle}).

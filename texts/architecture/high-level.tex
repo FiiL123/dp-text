@@ -6,7 +6,7 @@ Identity, Interface, Orchestration, and Lifecycle.
 
 \subsection{System Interaction Model}
 
-End-to-end workflow from auth to distributed training.
+A researcher's session traverses every layer exactly once. After signing in through the institutional identity provider, the researcher opens the compute console and describes a worker shape, and the platform validates the request against the personal quota and shows how many workers it can sustain. Submitting the request triggers the provisioning service to create or repair the user's queue, cluster, and network route, after which the cluster head becomes ready and workers scale from zero as jobs arrive. Jobs are submitted either from the console or from the researcher's own scripts using a personal access token, read their inputs from the object-storage layer, and write their results to the experiment tracker. When the cluster falls idle, it is torn down and its resources return to the shared pool, closing the loop between interactive convenience and batch-style resource discipline.
 
 \subsection{The Modular Interconnectivity}
 
