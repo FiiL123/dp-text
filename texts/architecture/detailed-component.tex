@@ -10,7 +10,7 @@ The foundation of the architecture is K3s, a lightweight Kubernetes distribution
 
 K3s replaces the standard etcd cluster with SQLite as the default embedded datastore for single-server deployments, with options for external databases (PostgreSQL, MySQL, or etcd) for high-availability configurations. For the target environment, a small cluster of four to eight nodes, a single-server deployment with automated backups provides sufficient reliability without the operational complexity of a multi-node etcd quorum.
 
-The deployment lifecycle is managed through a CI/CD pipeline: all cluster configuration, Helm chart values, namespace definitions, and Volcano queue policies is stored in a version-controlled repository. GitHub Actions automates the linting, templating, and application of Helm releases on each push to the main branch. This approach supports the single-administrator operability objective by making all configuration changes auditable, reproducible, and reversible. An administrator can reconstruct the platform from bare metal by running the Ansible playbooks to bootstrap K3s, then pushing the Helm configuration repository to trigger the deployment pipeline in a process that requires no manual intervention beyond the initial node provisioning.
+The deployment lifecycle is managed through a CI/CD pipeline: cluster configuration, Helm chart values, and namespace definitions are stored in a version-controlled repository. GitHub Actions automates the linting, templating, and application of Helm releases on each push to the main branch. This approach supports the single-administrator operability objective by making all configuration changes auditable, reproducible, and reversible. An administrator can reconstruct the platform from bare metal by running the Ansible playbooks to bootstrap K3s, then pushing the Helm configuration repository to trigger the deployment pipeline in a process that requires no manual intervention beyond the initial node provisioning.
 
 \subsection{Research Interface and Environment Provisioning}
 
@@ -20,11 +20,11 @@ The researcher-facing surface is a pair of services: the datasets dashboard, a w
 
 \subsubsection{Volcano}
 
-Batch scheduling and gang-scheduling for AI workloads. As described in Section~\ref{sec:resource-constrained}, Volcano's queue management and priority mechanisms are specifically leveraged to compensate for the absence of hardware-level GPU partitioning on consumer-grade cards. By providing software-enforced fair sharing, gang scheduling for distributed jobs, and priority-based preemption, Volcano enables multi-tenant GPU sharing on hardware that would otherwise support only exclusive, single-user allocation.
+Volcano schedules AI workloads in personal and shared group queues. As described in Section~\ref{sec:resource-constrained}, its queue weights and priorities guide allocation when workloads compete for resources. Its integration with the virtual GPU layer allows workloads from different users to share a physical GPU without hardware-level partitioning.
 
 \subsubsection{Kube-Ray}
 
-KubeRay reconciles one cluster object per user, with worker groups that scale from zero to a quota-derived maximum. The operator thereby turns the scheduling decisions of Volcano into concrete worker pods, as described in Section~\ref{sec:orchestration}.
+KubeRay manages one Ray cluster per user, with workers that scale from zero to a quota-derived maximum. KubeRay creates the worker pods, and Volcano places them according to the selected queue and the available resources, as described in Section~\ref{sec:orchestration}.
 
 \subsection{Experiment Lifecycle and Metadata Management}
 

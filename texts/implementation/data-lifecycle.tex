@@ -7,7 +7,7 @@ Every user works against a personal dataset bucket on the SeaweedFS object store
 
 \subsection{Reproducible Environments}
 
-Worker environments are fixed container images drawn from a private registry. Rather than exposing raw image references, the platform maintains a catalog of prepared worker images, each entry naming the framework and CUDA version it contains, with one entry marked as the default. The provisioning form lets the researcher pick from this catalog, and changing the selection moves an existing cluster onto the new image. Because the catalog, the images, and their build pipeline are all version-controlled, the exact software environment of any past run can be reproduced.
+Worker environments are fixed container images drawn from a private registry. The platform maintains a catalog of prepared worker images, each entry naming the framework and CUDA version it contains, with one entry marked as the default. Worker images are released independently of the platform, and each catalog entry identifies an immutable image. The provisioning service checks that the selected image matches the Ray runtime before using it. Researchers select an image when they provision or reconfigure a cluster. Recording the image reference alongside an experiment identifies the exact worker environment used for that run.
 
 \subsection{Experiment Records}
 
