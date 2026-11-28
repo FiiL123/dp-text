@@ -62,9 +62,7 @@ Kubernetes is a container orchestration platform originally developed for micros
     \item \textbf{Operational complexity.} Kubernetes has a steep learning curve and significant operational overhead. Cluster management requires expertise in networking, storage, security, and container registries.
 
 \todo{Cite a study or blog post quantifying Kubernetes operational complexity.}
-    \item \textbf{Resource overhead.} The control plane (API server, etcd, scheduler, controller manager) consumes resources that may be significant on small clusters, leaving less headroom for compute workloads.
-
-\todo{Quantify the control plane resource overhead (e.g., typical memory/CPU footprint of API server + etcd on a small cluster).}
+    \item \textbf{Resource overhead.} The control plane (API server, etcd, scheduler, controller manager) consumes resources that may be significant on small clusters, leaving less headroom for compute workloads. Lightweight distributions can reduce this overhead, as discussed in Section~\ref{sec:cloud-native}.
     \item \textbf{Weaker fair-share scheduling by default.} Kubernetes' default scheduler lacks the sophisticated fair-share and priority-decay policies that Slurm provides out of the box. These must be added through extensions such as Volcano.
     \item \textbf{Less mature for tightly-coupled parallel jobs.} Kubernetes is not traditionally designed for MPI-style tightly-coupled parallelism. While support exists (e.g., through MPI operators), it is less mature than Slurm's native MPI integration.
 
