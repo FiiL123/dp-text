@@ -1,9 +1,7 @@
 \section{Batch vs. Interactive Computing}
 \label{sec:batch-vs-interactive}
 
-The challenge of scheduling high-throughput AI jobs alongside interactive researcher notebooks.
-
-\todo{Expand this into a full introductory paragraph explaining the tension between batch and interactive workloads and why it matters for the platform design.}
+Batch training and interactive development compete for the same limited pool of GPUs. Batch users can submit work in advance and benefit from high throughput, but long training runs can occupy devices for hours. Interactive users need capacity when they run a notebook cell or test a change, and may leave a session open between computations. A shared cluster must balance batch throughput, interactive response time, and continuity for running workloads.
 
 \subsection{Common use-cases}
 
@@ -19,4 +17,12 @@ Through user interviews with students experienced with the current solution, sev
     \item \textbf{Remote development environment.} Using the servers as remote development environments. Users SSH onto the servers and work on their research remotely. This centralization is important for them as they can use thin clients, and if they need to run any quick GPU-heavy calculations to validate their work, there is no need to move to another machine.
 \end{enumerate}
 
-\todo{Add subsections expanding on the scheduling challenges for each use-case type and how they conflict (e.g., a long-running notebook holding a GPU vs.\ a batch training job queuing for it). Forward-reference Volcano's queue/priority mechanisms as the proposed solution.}
+\subsection{Batch Jobs and Experiment Management}
+
+A script-based training job can wait until sufficient resources become available. For synchronous distributed training, that can mean waiting for several compatible GPUs at once. An experiment manager can also submit many independent trials in a short time. Running these concurrently can improve throughput, but a single sweep can occupy much of a small cluster. Queue weights and resource ceilings control how much capacity different users or groups can obtain under contention.
+
+\subsection{Interactive Sessions and Shared Capacity}
+
+Remote development and notebooks often alternate between short bursts of GPU computation and periods of editing or inspection. A notebook can retain its GPU allocation during those pauses, leaving a batch job waiting for a compatible device. A running batch job can likewise delay a researcher who needs a GPU for a short validation run. Interrupting a notebook can discard in-memory state, while interrupting a training job can lose progress since its last checkpoint.
+
+The platform addresses contention for Ray workers through Volcano's weighted queues, resource ceilings, and priorities for pending requests. A higher-priority Ray request waits if the resources it needs are already in use. Idle notebook timeouts and elastic Ray worker scaling can return capacity to the cluster. Section~\ref{sec:resource-constrained} explains these design choices, and Section~\ref{sec:orchestration} describes their implementation for Ray.
