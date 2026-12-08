@@ -36,11 +36,17 @@ title: "Timeline"
 | 2026-10 | W2 | Telegram alerting | Alertmanager delivers Prometheus alerts to Telegram |
 | 2026-10 | W3 | Ray provisioning console | Compute tab: provisioning form, cluster status, jobs, token panel, manual stop; in-process JWT verification in the provisioner |
 | 2026-10 | W4 | Quota-synced console | Quota-derived form clamps, live dry-run preview, queue backlog, live worker counts |
+| 2026-10 | W5 | Ray worker image release pipeline | `ray-worker-images` — GitLab group runners build and smoke-test images, then promote immutable Harbor digests with rollback support for a stable, versioned worker catalog |
+| 2026-10 | W5 | Ray runtime upgrade | Ray 2.59.0 worker images and KubeRay 1.7.1, with service and image compatibility updated together across the head, provisioner, and workers |
+| 2026-11 | W1 | Shared Volcano compute groups | Keycloak-managed group membership and shared CPU, memory, and vGPU queue ceilings for multi-user, quota-aware scheduling |
+| 2026-11 | W3 | Compute Hub consolidation | `services/compute-hub` — brought the S3 file browser and Ray Compute console together at the new hub hostname, and added UNIBA login for platform users |
+| 2026-11 | W4 | SeaweedFS storage expansion | Volume servers on two GPU nodes; monitoring rules and dashboard add per-node volume views plus host disk, RAID, and filesystem alerts |
+| 2026-12 | W2 | Compute Hub administration and audit | Role-gated workload and group administration, with policy audit history showing verified usernames and recorded administrative actions |
 
 ## Planned Tasks
 
 | Date | Task | Status |
 |------|------|--------|
-| _YYYY-MM_ | Performance evaluation and benchmarking | Planned |
-| _YYYY-MM_ | User / admin documentation | Planned |
-| _YYYY-MM_ | Thesis writing and submission | Planned |
+| 2027-01 | User and administrator documentation | Planned |
+| 2027-02 | Performance evaluation and benchmarking | Planned |
+| 2027-03–04 | Thesis writing and submission | Planned |
